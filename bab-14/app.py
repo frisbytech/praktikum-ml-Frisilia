@@ -1,6 +1,7 @@
 
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 import joblib
 
 # ==========================================
@@ -17,8 +18,14 @@ st.set_page_config(
 # ==========================================
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("model_terbaik.pkl")
-    preprocessor = joblib.load("preprocessor.pkl")
+    BASE_DIR = Path(__file__).resolve().parent
+
+    model_path = BASE_DIR / "model_terbaik.pkl"
+    preprocessor_path = BASE_DIR / "preprocessor.pkl"
+
+    model = joblib.load(model_path)
+    preprocessor = joblib.load(preprocessor_path)
+
     return model, preprocessor
 
 
